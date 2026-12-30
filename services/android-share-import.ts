@@ -9,9 +9,7 @@ import {
   addShareIntentListener,
   type SharedItem,
 } from '@/modules/share-intent-receiver';
-import { extractArticleFromUrl, downloadImagesFromUrls } from '@/services/url-article-extractor';
-import { extractArticleViaWebView } from '@/services/webview-article-extractor';
-import { generateEpub } from '@/services/epub-generator';
+import { runArticleExtractionJob } from '@/services/article-queue';
 
 /**
  * Processes files shared via Android's share intent.
@@ -93,78 +91,15 @@ async function handleTextItem(text: string): Promise<void> {
   const url = urlMatch[0];
   log('clip', `Android share: extracting article from ${url}`);
 
-  // Create a processing job immediately so the user sees feedback
   const jobId = `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
   const displayName = extractDomainForDisplay(url);
-  useUploadStore.getState().addProcessingJob(jobId, `Clipping ${displayName}...`, 'clip');
+  useUploadStore.getState().addProcessingJob(jobId, `Clipping ${displayName}...`, 'clip', {
+    source: 'share',
+    sourceLabel: displayName,
+    originalUrl: url,
+  });
 
-  try {
-    const article = await extractViaWebViewWithFallback(url);
-
-    const { uri: epubUri, size: epubSize } = await generateEpub({
-      title: article.title,
-      author: article.author,
-      sourceUrl: article.sourceUrl,
-      html: article.html,
-      images: article.images,
-      clippedAt: Date.now(),
-    });
-
-    const safeTitle = article.title
-      .replace(/[^a-zA-Z0-9\s-]/g, '')
-      .replace(/\s+/g, '-')
-      .slice(0, 80) || 'article';
-    const fileName = `${safeTitle}.epub`;
-    const destinationPath = useSettingsStore.getState().clipUploadPath;
-
-    // Finalize the processing job → transitions to 'pending'
-    useUploadStore.getState().finalizeProcessingJob(jobId, {
-      fileName,
-      fileUri: epubUri,
-      fileSize: epubSize,
-      destinationPath,
-    });
-
-    log('clip', `Android clip: "${article.title}" → ${fileName} (${epubSize} bytes)`);
-  } catch (e) {
-    useUploadStore.getState().updateJobStatus(
-      jobId,
-      'failed',
-      `Clip failed: ${e instanceof Error ? e.message : String(e)}`,
-    );
-    log('clip', `Android clip failed for ${url}: ${e}`);
-  }
-}
-
-interface ExtractedArticleWithImages {
-  title: string;
-  author: string;
-  sourceUrl: string;
-  html: string;
-  images: Array<{ originalUrl: string; localPath: string; mimeType: string; data: Uint8Array }>;
-}
-
-async function extractViaWebViewWithFallback(url: string): Promise<ExtractedArticleWithImages> {
-  // Try WebView extraction first for better quality on JS-rendered pages
-  try {
-    log('clip', `Trying WebView extraction for ${url}`);
-    const webViewResult = await extractArticleViaWebView(url);
-
-    // Download images from the pre-extracted URLs
-    const images = await downloadImagesFromUrls(webViewResult.images);
-    log('clip', `WebView extraction complete: "${webViewResult.title}" (${images.length} images)`);
-
-    return {
-      title: webViewResult.title,
-      author: webViewResult.author,
-      sourceUrl: webViewResult.sourceUrl,
-      html: webViewResult.html,
-      images,
-    };
-  } catch (e) {
-    log('clip', `WebView extraction failed, falling back to fetch+regex: ${e}`);
-    return extractArticleFromUrl(url);
-  }
+  await runArticleExtractionJob(jobId, url);
 }
 
 /**

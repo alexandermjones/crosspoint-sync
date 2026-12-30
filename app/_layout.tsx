@@ -27,6 +27,7 @@ import {
   importAndroidSharedFiles,
   subscribeToAndroidShareIntent,
 } from '@/services/android-share-import';
+import { subscribeToPendingFetchRetry } from '@/services/pending-fetch-retry';
 import { HiddenWebViewExtractor } from '@/components/HiddenWebViewExtractor';
 
 export { ErrorBoundary } from 'expo-router';
@@ -157,11 +158,13 @@ function RootLayoutNav() {
 
     // Subscribe to Android share intent events (new intents while app is running)
     const unsubShareIntent = subscribeToAndroidShareIntent();
+    const unsubPendingFetchRetry = subscribeToPendingFetchRetry();
 
     return () => {
       unsub();
       sub.remove();
       unsubShareIntent();
+      unsubPendingFetchRetry();
     };
   }, []);
 
@@ -178,6 +181,7 @@ function RootLayoutNav() {
               <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
               <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
               <Stack.Screen name="debug-logs" options={{ title: 'Debug Logs' }} />
+              <Stack.Screen name="rss-feeds" options={{ title: 'RSS Feeds' }} />
               <Stack.Screen
                 name="sleep-preview"
                 options={{

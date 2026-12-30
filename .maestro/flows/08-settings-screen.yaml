@@ -21,6 +21,16 @@ name: "Settings Screen - Main View"
 
 - scrollUntilVisible:
     element:
+      id: "Settings.RssFeeds"
+    direction: DOWN
+- assertVisible:
+    text: "Manage feeds"
+
+- assertVisible:
+    text: "RSS upload path"
+
+- scrollUntilVisible:
+    element:
       id: "Settings.DeviceModel"
     direction: DOWN
 - assertVisible:

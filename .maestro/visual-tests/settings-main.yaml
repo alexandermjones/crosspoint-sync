@@ -12,7 +12,10 @@ description: |
   "Sync Settings" section: Upload path row with current value.
   "Web Clipper" on iOS or "Article Clipper" on Android: Clip upload path row with current value.
   The iOS section also includes "Enable in Safari".
+  "RSS Feeds" section: "Manage feeds" row showing the subscription count ("None" when empty),
+  and an "RSS upload path" row showing the base folder for RSS articles (default /Rss).
   "Device" section: shows the reported XTEink model (or hostname on legacy firmware), IP Address, and Firmware rows.
+  "Debug" section: Debug Logging toggle and View Logs row.
   Later groups can be reached by scrolling. Rows stack label/value in narrow windows.
   On expanded windows the content stays in a centered, readable column.
 
@@ -25,6 +28,12 @@ assertions:
     severity: fail
   - text: "The clipper section is named 'Web Clipper' with 'Enable in Safari' on iOS, or 'Article Clipper' on Android"
     severity: fail
+  - text: "An 'RSS Feeds' section shows a 'Manage feeds' row with a feed count value"
+    severity: fail
+  - text: "An 'RSS upload path' row is visible with a path value"
+    severity: fail
+  - text: "'Debug Logging' toggle is visible"
+    severity: warning
   - text: "A 'Device' section shows device, IP address, and firmware rows"
     severity: fail
   - text: "Sections are visually grouped with headers"

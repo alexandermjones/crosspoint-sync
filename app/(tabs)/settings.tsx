@@ -5,6 +5,7 @@ import { useColorScheme, Alert, Platform, ScrollView, Linking } from 'react-nati
 import { useRouter } from 'expo-router';
 import { useDeviceStore } from '@/stores/device-store';
 import { useSettingsStore } from '@/stores/settings-store';
+import { useRssStore } from '@/stores/rss-store';
 import { PromptDialog } from '@/components/PromptDialog';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getReaderName } from '@/constants/ReaderProfiles';
@@ -66,9 +67,10 @@ export default function SettingsRoute() {
 function SettingsScreen() {
   const { connectedDevice, deviceStatus, connectionStatus } = useDeviceStore();
   const disconnect = useDeviceStore((s) => s.disconnect);
-  const { defaultUploadPath, setDefaultUploadPath, clipUploadPath, setClipUploadPath, debugLogsEnabled, setDebugLogsEnabled } = useSettingsStore();
+  const { defaultUploadPath, setDefaultUploadPath, clipUploadPath, setClipUploadPath, rssUploadPath, setRssUploadPath, debugLogsEnabled, setDebugLogsEnabled } = useSettingsStore();
 
   const lastDeviceIp = useDeviceStore((s) => s.lastDeviceIp);
+  const feedCount = useRssStore((s) => s.feeds.length);
   const router = useRouter();
   const colorScheme = useColorScheme();
   const isDark = colorScheme === 'dark';
@@ -79,6 +81,7 @@ function SettingsScreen() {
 
   const [uploadPathPromptOpen, setUploadPathPromptOpen] = useState(false);
   const [clipPathPromptOpen, setClipPathPromptOpen] = useState(false);
+  const [rssPathPromptOpen, setRssPathPromptOpen] = useState(false);
 
   const handleChangeUploadPath = () => {
     setUploadPathPromptOpen(true);
@@ -135,6 +138,28 @@ function SettingsScreen() {
               <SettingsRow icon="safari" label="Enable in Safari" value="Safari → Extensions" onPress={handleOpenExtensionSettings} testID="Settings.SafariExtensions" />
             </>
           )}
+        </YStack>
+
+        <Separator />
+
+        <YStack gap="$2" paddingHorizontal="$2">
+          <H4>RSS Feeds</H4>
+          <Separator marginVertical="$1" />
+          <SettingsRow
+            icon="rss"
+            label="Manage feeds"
+            value={feedCount === 0 ? 'None' : `${feedCount} feed${feedCount === 1 ? '' : 's'}`}
+            onPress={() => router.push('/rss-feeds')}
+            testID="Settings.RssFeeds"
+          />
+          <Separator />
+          <SettingsRow
+            icon="folder-o"
+            label="RSS upload path"
+            value={rssUploadPath}
+            onPress={() => setRssPathPromptOpen(true)}
+            testID="Settings.RssPath"
+          />
         </YStack>
 
         <Separator />
@@ -232,6 +257,17 @@ function SettingsScreen() {
           onSubmit={(value) => {
             const path = value.trim() || '/Articles';
             setClipUploadPath(path.startsWith('/') ? path : `/${path}`);
+          }}
+        />
+        <PromptDialog
+          open={rssPathPromptOpen}
+          onOpenChange={setRssPathPromptOpen}
+          title="RSS Upload Path"
+          message="Base folder for RSS articles (e.g. /Rss). Feeds with a folder name add a subfolder beneath it."
+          defaultValue={rssUploadPath}
+          onSubmit={(value) => {
+            const path = value.trim() || '/Rss';
+            setRssUploadPath(path.startsWith('/') ? path : `/${path}`);
           }}
         />
       </ScrollView>

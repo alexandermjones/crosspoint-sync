@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "CrossPoint Sync",
+    "name": "CrossPoint Sync RSS",
     "slug": "crosspoint-sync",
     "version": "1.5.0",
     "orientation": "default",
@@ -19,7 +19,7 @@
       "infoPlist": {
         "UISupportsDocumentBrowser": true,
         "LSSupportsOpeningDocumentsInPlace": true,
-        "NSLocalNetworkUsageDescription": "CrossPoint Sync needs local network access to discover and communicate with your e-ink reader device.",
+        "NSLocalNetworkUsageDescription": "CrossPoint Sync RSS needs local network access to discover and communicate with your e-ink reader device.",
         "ITSAppUsesNonExemptEncryption": false
       },
       "buildNumber": "7"
@@ -31,7 +31,7 @@
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.crosspointsync.app",
+      "package": "com.crosspointsync.app.rss",
       "permissions": [
         "android.permission.CHANGE_WIFI_MULTICAST_STATE",
         "android.permission.ACCESS_WIFI_STATE",

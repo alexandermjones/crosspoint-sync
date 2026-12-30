@@ -119,7 +119,7 @@ The APK will be at `build-apks-extracted/universal.apk`.
 First uninstall any existing version (different signature will block install), then install the new APK:
 
 ```bash
-adb -s <device-serial> uninstall com.crosspointsync.app 2>&1 || true
+adb -s <device-serial> uninstall com.crosspointsync.app.rss 2>&1 || true
 adb -s <device-serial> install build-apks-extracted/universal.apk
 ```
 
@@ -130,7 +130,7 @@ Verify the install output says `Success`.
 ## Step 4: Launch the App
 
 ```bash
-adb -s <device-serial> shell am start -n com.crosspointsync.app/.MainActivity
+adb -s <device-serial> shell am start -n com.crosspointsync.app.rss/.MainActivity
 ```
 
 ## Step 5: Cleanup
