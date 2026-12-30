@@ -94,6 +94,16 @@ console.log('\nRSS 1.0 / RDF');
   check('dc:date parsed', feed.items[0]?.publishedAt === Date.parse('2024-10-02T13:00:00Z'));
 }
 
+console.log('\nLarge feeds / many entities');
+{
+  // A feed with >1000 escaped entities must not trip fast-xml-parser's default
+  // expansion limit (regression: ludic.mataroa.blog/rss/).
+  const xml = `<rss><channel><title>Many</title><item><title>Entities</title><link>https://x/1</link><description>${'&quot;'.repeat(1200)}</description></item></channel></rss>`;
+  const feed = parseFeedXml(xml);
+  check('feed with >1000 entities parses', feed.items.length === 1, feed.items.length);
+  check('many-entity summary decoded', feed.items[0]?.summary.startsWith('""""'), feed.items[0]?.summary.slice(0, 10));
+}
+
 console.log('\nMalformed / hostile input');
 {
   check('html page rejected', (() => {
@@ -114,6 +124,8 @@ async function live() {
     'https://feeds.arstechnica.com/arstechnica/index',
     'https://www.theverge.com/rss/index.xml',
     'https://lwn.net/headlines/newrss',
+    'https://ludic.mataroa.blog/rss/',
+    'https://www.pcgamer.com/uk/rss',
   ];
   console.log('\nLive feeds');
   for (const url of urls) {

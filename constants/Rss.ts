@@ -2,8 +2,9 @@
  *  local device, so this is independent of `REQUEST_TIMEOUT_MS` in Protocol.ts. */
 export const FEED_FETCH_TIMEOUT_MS = 15_000;
 
-/** Guard against a malformed/huge feed document eating memory on a phone. */
-export const FEED_MAX_BYTES = 5 * 1024 * 1024;
+/** Guard against a malformed/huge feed document eating memory on a phone.
+ *  Some legitimate full-content feeds run to several megabytes (e.g. PC Gamer's ~5.9 MB). */
+export const FEED_MAX_BYTES = 10 * 1024 * 1024;
 
 /** Characters kept in an item's plain-text summary. */
 export const FEED_SUMMARY_MAX_CHARS = 300;

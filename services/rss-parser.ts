@@ -10,6 +10,11 @@ import {
  * `parseTagValue: false` is essential: with fast-xml-parser's default numeric coercion,
  * a title like "E1" is read as exponent notation and comes back as null, and "2024"
  * becomes a number. Feeds are text — keep every value a string.
+ *
+ * fast-xml-parser 4.5.x defaults entity limits to 1000 expansions / 100 KB, which
+ * ordinary large feeds blow through (a feed full of escaped HTML has thousands of
+ * `&lt;`/`&gt;`). Scale the limits to the document size cap instead: the size cap still
+ * bounds memory and blocks entity-expansion bombs.
  */
 const parser = new XMLParser({
   ignoreAttributes: false,
@@ -17,6 +22,10 @@ const parser = new XMLParser({
   parseTagValue: false,
   parseAttributeValue: false,
   trimValues: true,
+  processEntities: {
+    maxTotalExpansions: FEED_MAX_BYTES,
+    maxExpandedLength: FEED_MAX_BYTES * 2,
+  },
 });
 
 type XmlNode = Record<string, unknown>;
