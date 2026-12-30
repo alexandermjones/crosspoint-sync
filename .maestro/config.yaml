@@ -1,1 +1,26 @@
-appId: com.crosspointsync.app
+flows:
+  - "flows/*"
+
+executionOrder:
+  continueOnFailure: true
+  flowsOrder:
+    - "Test Suite Setup - Connect Mock Device"
+    - "App Launch - Cold Start"
+    - "Library Tab - Disconnected State"
+    - "Device Connection - Connection Sheet"
+    - "Library Tab - Connected with Files"
+    - "Library - Supported File Formats"
+    - "File Navigation - Browse Folders"
+    - "Upload Flow - FAB Menu"
+    - "Settings Screen - Main View"
+    - "Settings - Edit Upload Path"
+    - "FAB Menu - Expanded State"
+    - "Dark Mode - Library Disconnected"
+    - "File Action Sheet"
+    - "Rename Dialog"
+    - "Move Sheet"
+    - "Move Sheet - New Folder Dialog"
+    - "Adaptive Layout - Resize Continuity"
+    - "Native Reader Bars - Actions and Navigation"
+    - "Native Bottom Add - Menu and Navigation"
+    - "Native Tab Surfaces - Light and Dark"

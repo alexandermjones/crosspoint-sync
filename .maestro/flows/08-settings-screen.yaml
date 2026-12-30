@@ -2,6 +2,8 @@ appId: com.crosspointsync.app
 name: "Settings Screen - Main View"
 ---
 # Navigate to settings and verify all expected options are visible
+- launchApp:
+    permissions: {}
 - runFlow: ../helpers/navigate-to-settings.yaml
 
 - waitForAnimationToEnd
@@ -17,13 +19,29 @@ name: "Settings Screen - Main View"
       platform: iOS
     file: ../helpers/assert-safari-extension.yaml
 
+- scrollUntilVisible:
+    element:
+      id: "Settings.RssFeeds"
+    direction: DOWN
 - assertVisible:
     text: "Manage feeds"
 
 - assertVisible:
     text: "RSS upload path"
 
+- scrollUntilVisible:
+    element:
+      id: "Settings.DeviceModel"
+    direction: DOWN
 - assertVisible:
-    text: "Debug Logging"
-
+    id: "Settings.DeviceModel"
 - takeScreenshot: settings-main
+
+# Compact windows and larger text can require scrolling to later groups.
+- scrollUntilVisible:
+    element:
+      id: "Settings.ViewLogs"
+    direction: DOWN
+- assertVisible:
+    id: "Settings.DebugLogging"
+- takeScreenshot: settings-debug
