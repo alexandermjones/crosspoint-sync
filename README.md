@@ -1,4 +1,6 @@
-# CrossPoint Sync
+# CrossPoint Sync RSS
+
+> **Android fork:** This is a fork of the original CrossPoint Sync focused on Android, adding RSS feed support. The Android package is `com.crosspointsync.app.rss`, while iOS identifiers (bundle ID, App Group, extension bundle IDs) are intentionally left unchanged from the original app.
 
 Book syncing app for the [XTEink X4](https://xteink.com) e-ink reader. Discovers devices on your local WiFi, browses files on the device, and uploads EPUBs via WebSocket.
 
@@ -21,7 +23,7 @@ Book syncing app for the [XTEink X4](https://xteink.com) e-ink reader. Discovers
 - **Zustand** for state management (persisted via AsyncStorage)
 - **react-native-udp** for UDP device discovery
 
-Primary target: **iOS**
+Primary target in this fork: **Android** (iOS remains supported with the original identifiers)
 
 ## Prerequisites
 

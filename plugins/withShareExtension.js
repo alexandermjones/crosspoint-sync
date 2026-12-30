@@ -138,7 +138,7 @@ const INFO_PLIST = `<?xml version="1.0" encoding="UTF-8"?>
     <key>CFBundleName</key>
     <string>CrossPoint Share</string>
     <key>CFBundleDisplayName</key>
-    <string>CrossPoint Sync</string>
+    <string>CrossPoint Sync RSS</string>
     <key>CFBundleIdentifier</key>
     <string>${EXTENSION_BUNDLE_ID}</string>
     <key>CFBundleVersion</key>

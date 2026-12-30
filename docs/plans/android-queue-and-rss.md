@@ -505,15 +505,16 @@ cd android && ./gradlew assembleRelease   # ~10 min; standalone, JS bundled, sid
 ```
 
 Release is signed with the **debug keystore** (fine for personal sideloading, not for
-distribution) and carries two local-only edits to the generated `android/` directory,
-which is gitignored and **wiped by `expo prebuild`** — reapply after any prebuild:
+distribution). To build a dev APK alongside the Play Store install, two local-only edits
+to the generated `android/` directory were used (now reverted), which is gitignored and
+**wiped by `expo prebuild`** — reapply if needed:
 
 - `app/build.gradle`, release buildType: `applicationIdSuffix ".dev"` — otherwise the
   package collides with the Play Store install (same package + different signing key =
   `INSTALL_FAILED_UPDATE_INCOMPATIBLE`, shown as a bare "App not installed").
 - `app/src/main/res/values/strings.xml`: `app_name` → `CrossPoint Dev`.
 
-The dev build has **separate storage** from the Play install, so it needs its own device
+A dev build has **separate storage** from the Play install, so it needs its own device
 IP and settings. If these edits become permanent, promote them to a config plugin.
 
 **A release build still has diagnostics:** Settings → Debug Logging → View Logs shows the

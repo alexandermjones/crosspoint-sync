@@ -1,4 +1,4 @@
-# CrossPoint Sync
+# CrossPoint Sync RSS
 
 Book syncing app for the XTEink X4 e-ink reader. Discovers devices on local WiFi, browses files, and uploads EPUBs via WebSocket.
 
@@ -9,7 +9,7 @@ Book syncing app for the XTEink X4 e-ink reader. Discovers devices on local WiFi
 - **expo-router** v6 with tab-based navigation
 - **Zustand** for state management, persisted via AsyncStorage
 - **react-native-udp** for UDP device discovery (requires dev build, not Expo Go)
-- Targets: **iOS** and **Android**. Bundle ID / Package: `com.crosspointsync.app`
+- Targets: **iOS** and **Android**. iOS bundle ID: `com.crosspointsync.app` (unchanged from upstream); Android package: `com.crosspointsync.app.rss`
 
 ## Commands
 
